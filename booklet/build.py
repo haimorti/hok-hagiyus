@@ -239,6 +239,7 @@ def build(only=None, html_only=False):
                 continue
             chap_n += 1
             raw = path.read_text(encoding="utf-8")
+            raw = re.sub(r"(?m)^@@include\s+(\S+)\s*$", lambda mm: (ROOT / mm.group(1)).read_text(encoding="utf-8") if (ROOT / mm.group(1)).exists() else f"[חסר קובץ {mm.group(1)}]", raw)
             m1 = re.search(r"(?m)^#\s+(.+)$", raw)
             ctitle = m1.group(1).strip() if m1 else rel
             for bm in BIB_RE.finditer(raw):
