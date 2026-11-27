@@ -1,0 +1,30 @@
+TITLE חוק הגיוס
+SUBTITLE בין הכנסת לבג״ץ
+EDITION נובמבר 2026 · מהדורת מחקר
+COVER
+TOC
+FILE chapters/00-preface.md
+FILE chapters/00b-timeline.md
+PART חלק א׳: ראשית ההסדר ובג״ץ הראשון (1947–1999) | מהסכמת בן־גוריון ועד פסק דין רובינשטיין
+FILE chapters/01-origins.md
+FILE chapters/02-1977-resler.md
+FILE chapters/03-rubinstein.md
+PART חלק ב׳: חוק טל (1999–2012) | הוועדה, החקיקה, בג״ץ 2006 ופסילת החוק
+FILE chapters/04-tal-committee-law.md
+FILE chapters/05-tal-2002-2007.md
+FILE chapters/06-tal-2007-2012.md
+FILE chapters/07-plesner-2012.md
+PART חלק ג׳: חוק הנטל והשוויון (2013–2020) | ועדת פרי, תיקון 19, תיקון 21, בג״ץ 2017 ומשברי 2018–2020
+FILE chapters/08-peri-amendment19.md
+FILE chapters/09-amendment21-hcj2017.md
+FILE chapters/10-liberman-crisis-2018-19.md
+FILE chapters/11-2019-2022.md
+PART חלק ד׳: מלחמה ובג״ץ (2022–2026) | הקואליציה ה־37, מלחמת חרבות ברזל, בג״ץ 2024 והבחירות לכנסת ה־26
+FILE chapters/12-37th-government.md
+FILE chapters/13-war-hcj2024.md
+FILE chapters/14-edelstein-bismuth-2025.md
+FILE chapters/15-2026-elections.md
+PART חלק ה׳: ניתוח משווה | מבט על כלל התהליך
+FILE chapters/16-comparative.md
+FILE chapters/17-appendices.md
+BIBLIOGRAPHY

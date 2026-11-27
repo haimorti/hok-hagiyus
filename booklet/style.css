@@ -1,0 +1,274 @@
+/* חוברת לימוד — סגנון ספר עיון, RTL, מותאם להדפסה בשחור-לבן (A4) */
+
+@font-face { font-family: "FrankRuhl"; src: url("fonts/FrankRuhlLibre-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "FrankRuhl"; src: url("fonts/FrankRuhlLibre-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "FrankRuhl"; src: url("fonts/FrankRuhlLibre-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "FrankRuhl"; src: url("fonts/FrankRuhlLibre-Black.ttf"); font-weight: 900; }
+@font-face { font-family: "AssistantHe"; src: url("fonts/Assistant-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "AssistantHe"; src: url("fonts/Assistant-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "AssistantHe"; src: url("fonts/Assistant-Bold.ttf"); font-weight: 700; }
+
+@page {
+  size: A4;
+  margin: 24mm 22mm 24mm 22mm;
+  @top-center {
+    content: string(runhead);
+    font-family: "AssistantHe", sans-serif;
+    font-size: 8.5pt;
+    color: #444;
+    border-bottom: 0.4pt solid #999;
+    padding-bottom: 2mm;
+    width: 100%;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: "AssistantHe", sans-serif;
+    font-size: 10pt;
+    color: #222;
+  }
+  @footnote {
+    margin-top: 5mm;
+    border-top: 0.4pt solid #777;
+    padding-top: 2mm;
+    max-height: 40%;
+  }
+}
+@page :first { margin: 0; @top-center { content: none; border: none; } @bottom-center { content: none; } }
+@page cover { margin: 0; @top-center { content: none; border: none; } @bottom-center { content: none; } }
+@page front { @top-center { content: none; border: none; } }
+@page blank { @top-center { content: none; border: none; } @bottom-center { content: none; } }
+@page part { @top-center { content: none; border: none; } }
+@page landscape {
+  size: A4 landscape;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+html {
+  direction: rtl;
+  font-family: "FrankRuhl", "Frank Ruhl Libre", "David Libre", serif;
+  font-size: 11.5pt;
+  line-height: 1.6;
+  color: #000;
+  text-align: justify;
+  hyphens: manual;
+  font-feature-settings: "kern" 1;
+  orphans: 3;
+  widows: 3;
+}
+body { margin: 0; }
+
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline; }
+
+/* ---- כותרות ---- */
+h1 {
+  string-set: runhead content();
+  page-break-before: always;
+  break-before: page;
+  font-weight: 900;
+  font-size: 25pt;
+  line-height: 1.25;
+  margin: 28mm 0 9mm 0;
+  text-align: right;
+  border-bottom: 1.2pt solid #000;
+  padding-bottom: 4mm;
+}
+h1.unnumbered { margin-top: 20mm; }
+h2 {
+  font-weight: 700;
+  font-size: 16pt;
+  line-height: 1.3;
+  margin: 10mm 0 3mm 0;
+  text-align: right;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h3 {
+  font-weight: 700;
+  font-size: 13pt;
+  margin: 7mm 0 2mm 0;
+  text-align: right;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h4 {
+  font-family: "AssistantHe", sans-serif;
+  font-weight: 700;
+  font-size: 11pt;
+  margin: 5mm 0 1.5mm 0;
+  break-after: avoid;
+}
+p { margin: 0 0 3mm 0; }
+strong, b { font-weight: 700; }
+em, i { font-style: italic; }
+a { color: #000; text-decoration: none; }
+
+blockquote {
+  margin: 4mm 8mm 4mm 4mm;
+  padding: 1mm 4mm 1mm 0;
+  border-right: 1.5pt solid #555;
+  font-size: 10.8pt;
+  line-height: 1.55;
+  page-break-inside: avoid;
+}
+blockquote p { margin-bottom: 2mm; }
+blockquote .src { display: block; font-family: "AssistantHe", sans-serif; font-size: 8.8pt; color: #333; }
+
+ul, ol { margin: 0 0 3mm 0; padding: 0 7mm 0 0; }
+li { margin-bottom: 1.2mm; }
+hr { border: none; border-top: 0.5pt solid #888; margin: 6mm 0; }
+
+/* ---- הערות שוליים ---- */
+.fn {
+  float: footnote;
+  font-family: "AssistantHe", sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.38;
+  text-align: right;
+  font-weight: 400;
+  font-style: normal;
+  hyphens: manual;
+}
+.fn p { margin: 0; }
+::footnote-call { content: counter(footnote); font-size: 7.5pt; vertical-align: super; font-family: "AssistantHe", sans-serif; font-weight: 700; }
+::footnote-marker { content: counter(footnote) ". "; font-weight: 700; }
+
+/* ---- טבלאות ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3mm 0 5mm 0;
+  font-family: "AssistantHe", sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.35;
+  text-align: right;
+}
+table.compact { font-size: 8.4pt; }
+table.wide { font-size: 8pt; }
+thead { display: table-header-group; }
+thead th {
+  background: #d9d9d9;
+  font-weight: 700;
+  border-top: 1pt solid #000;
+  border-bottom: 0.8pt solid #000;
+  padding: 1.6mm 2mm;
+  text-align: right;
+  vertical-align: bottom;
+}
+tbody td {
+  border-bottom: 0.4pt solid #888;
+  padding: 1.4mm 2mm;
+  vertical-align: top;
+  text-align: right;
+}
+tbody tr:last-child td { border-bottom: 1pt solid #000; }
+tbody tr:nth-child(even) td { background: #f2f2f2; }
+tr { page-break-inside: avoid; break-inside: avoid; }
+td.num, th.num { text-align: center; }
+.tcap {
+  font-family: "AssistantHe", sans-serif;
+  font-weight: 700;
+  font-size: 9.6pt;
+  margin: 5mm 0 1mm 0;
+  text-align: right;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.tnote { font-family: "AssistantHe", sans-serif; font-size: 8.2pt; color: #333; margin-top: -3mm; }
+table.keep { page-break-inside: avoid; break-inside: avoid; }
+
+/* ---- תיבות ---- */
+.box, .summary, .fact, .caution {
+  font-family: "AssistantHe", sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.5;
+  text-align: right;
+  margin: 5mm 0;
+  padding: 3mm 4mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.box { border: 0.8pt solid #444; background: #f4f4f4; }
+.summary { border: 1.4pt solid #000; background: #ececec; }
+.summary h4, .box h4, .fact h4, .caution h4 { margin-top: 0; font-size: 10.5pt; }
+.fact { border-right: 3pt solid #000; background: #f7f7f7; }
+.caution { border: 0.8pt dashed #333; background: #fafafa; }
+.summary ul, .box ul { margin-bottom: 0; }
+.summary p:last-child, .box p:last-child, .fact p:last-child, .caution p:last-child { margin-bottom: 0; }
+.summary table { font-size: 9pt; margin-bottom: 0; }
+
+/* ---- סימון רמת ודאות ---- */
+.cert { font-family: "AssistantHe", sans-serif; font-size: 8.4pt; font-weight: 700; border: 0.6pt solid #333; padding: 0 1.2mm; margin-inline-start: 1mm; border-radius: 1mm; white-space: nowrap; }
+
+/* ---- תרשימי פסים (CSS) ---- */
+.bars { font-family: "AssistantHe", sans-serif; font-size: 9pt; margin: 4mm 0 6mm 0; break-inside: avoid; }
+.bars .row { display: flex; align-items: center; margin-bottom: 1.2mm; }
+.bars .lab { width: 38mm; text-align: right; padding-left: 2mm; flex: none; }
+.bars .bar { background: #555; height: 4.2mm; }
+.bars .bar.alt { background: #aaa; }
+.bars .val { padding-right: 2mm; font-weight: 700; }
+
+/* ---- ציר זמן ---- */
+table.timeline td:first-child { width: 22mm; font-weight: 700; white-space: nowrap; }
+table.timeline td:nth-child(2) { width: 24mm; }
+
+/* ---- שער ---- */
+section.cover {
+  page: cover;
+  page-break-after: always;
+  height: 297mm;
+  width: 210mm;
+  padding: 0;
+  text-align: center;
+  position: relative;
+}
+section.cover .frame {
+  position: absolute; top: 18mm; bottom: 18mm; left: 18mm; right: 18mm;
+  border: 1.5pt solid #000;
+}
+section.cover .frame2 {
+  position: absolute; top: 21mm; bottom: 21mm; left: 21mm; right: 21mm;
+  border: 0.5pt solid #000;
+}
+section.cover .inner { position: absolute; top: 62mm; left: 32mm; right: 32mm; }
+section.cover .kicker { font-family: "AssistantHe", sans-serif; letter-spacing: 0.04em; font-size: 12pt; margin-bottom: 14mm; }
+section.cover h1.title {
+  string-set: none; break-before: avoid; page-break-before: avoid;
+  border: none; text-align: center; font-size: 46pt; line-height: 1.12; margin: 0 0 8mm 0; padding: 0;
+}
+section.cover .subtitle { font-size: 21pt; line-height: 1.35; margin-bottom: 16mm; font-weight: 500; }
+section.cover .rule { width: 40mm; border-top: 2pt solid #000; margin: 0 auto 14mm auto; }
+section.cover .desc { font-family: "AssistantHe", sans-serif; font-size: 12pt; line-height: 1.6; }
+section.cover .foot { position: absolute; bottom: 32mm; left: 0; right: 0; font-family: "AssistantHe", sans-serif; font-size: 11pt; }
+
+section.front { page: front; }
+section.front h1 { margin-top: 16mm; }
+
+/* ---- חלקים ---- */
+section.part { page: part; page-break-before: always; break-before: page; padding-top: 85mm; text-align: center; }
+section.part .pnum { font-family: "AssistantHe", sans-serif; font-size: 13pt; margin-bottom: 8mm; letter-spacing: 0.05em; }
+section.part h1 { string-set: runhead content(); border: none; text-align: center; margin: 0 0 6mm 0; font-size: 34pt; page-break-before: avoid; break-before: avoid; }
+section.part .pdesc { font-size: 13pt; width: 120mm; margin: 0 auto; line-height: 1.5; text-align: center; }
+section.part .rule { width: 30mm; border-top: 2pt solid #000; margin: 0 auto 8mm auto; }
+
+/* ---- תוכן עניינים ---- */
+nav.toc h1 { break-before: page; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc li { margin: 0; padding: 0; font-size: 11pt; line-height: 1.45; }
+nav.toc li.l1 { font-weight: 700; margin-top: 3.2mm; font-size: 11.5pt; }
+nav.toc li.l1.part { margin-top: 6mm; font-family: "AssistantHe", sans-serif; text-transform: none; border-bottom: 0.6pt solid #000; }
+nav.toc li.l2 { padding-right: 7mm; font-size: 10pt; font-weight: 400; }
+nav.toc a { display: block; text-align: right; }
+nav.toc a::after { content: leader(". ") target-counter(attr(href), page); font-family: "AssistantHe", sans-serif; font-weight: 400; }
+nav.toc li.part a::after { content: none; }
+
+/* ---- נספחים ---- */
+div.landscape { page: landscape; }
+.small { font-size: 9pt; }
+.center { text-align: center; }
+.nobreak { break-inside: avoid; }
+.pagebreak { break-before: page; }
+
+/* ---- ביבליוגרפיה ---- */
+section.bibl h2 { font-size: 13pt; margin: 7mm 0 2mm 0; }
+section.bibl ul, section.bibl ol { padding: 0 6mm 0 0; }
+section.bibl li { font-family: "AssistantHe", sans-serif; font-size: 8.8pt; line-height: 1.4; text-align: right; margin-bottom: 1mm; }
