@@ -3,3 +3,4 @@ booklet/_*.html
 __pycache__/
 *.pyc
 output/partial-*
+output/test-*
