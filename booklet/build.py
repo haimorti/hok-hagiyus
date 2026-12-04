@@ -127,6 +127,21 @@ def wrap_latin(html_text: str) -> str:
     return "".join(parts)
 
 
+def protect_latin_hyphens(html_text: str) -> str:
+    """מונע שבירת שורה אחרי מקף בתוך מילה לטינית (למשל full-time) בתוך טקסט עברי:
+    שבירה כזו מעבירה את המקף לצד הלא נכון של השורה (בעיית bidi). משתמשים ב-WORD JOINER (U+2060)."""
+    parts = re.split(r"(<[^>]+>)", html_text)
+    for k, part in enumerate(parts):
+        if part.startswith("<"):
+            continue
+        part = re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", "\u2060-\u2060", part)
+        # מרכאות סביב ציטוט לטיני בתוך טקסט עברי: LRM מצמיד אותן לרצף הלטיני (אחרת הפותחת מוצגת בצד הלא נכון)
+        part = re.sub(r'(?<![A-Za-z])"(?=[A-Za-z])', '\u200e"', part)
+        part = re.sub(r'(?<=[A-Za-z.,;?!])"(?![A-Za-z])', '"\u200e', part)
+        parts[k] = part
+    return "".join(parts)
+
+
 def render_md(text: str) -> str:
     notes: list[str] = []
     text = extract_footnotes(text, notes)
@@ -142,8 +157,16 @@ def render_md(text: str) -> str:
         return f'<span class="fn">{md_inline(notes[idx])}</span>'
 
     body = re.sub(f"{FN_OPEN}(\\d+){FN_CLOSE}", fn_repl, body)
+    # מחלקת CSS לטבלה: שורה "{: .small}" לאחר שורת רווח שאחרי הטבלה (attr_list אינו חל על טבלאות)
+    body = re.sub(
+        r"<table>((?:(?!</table>).)*)</table>\s*<p>\{: \.([\w-]+)\}</p>",
+        lambda m: f'<table class="{m.group(2)}">{m.group(1)}</table>',
+        body,
+        flags=re.S,
+    )
     # כיתובי טבלה: פסקה עם class tcap שאחריה טבלה -> נשארת כמות שהיא
     body = wrap_latin(body)
+    body = protect_latin_hyphens(body)
     return body
 
 
