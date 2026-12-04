@@ -1,0 +1,15 @@
+TITLE חוק הגיוס
+SUBTITLE בין הכנסת לבג״ץ
+EDITION דצמבר 2026 · מהדורת מחקר · פרקים 1–7
+COVER
+TOC
+PART חלק א׳: ראשית ההסדר ובג״ץ הראשון (1947–1999) | מהסכמת בן־גוריון ועד פסק דין רובינשטיין
+FILE chapters/01-origins.md
+FILE chapters/02-1977-resler.md
+FILE chapters/03-rubinstein.md
+PART חלק ב׳: חוק טל (1999–2012) | הוועדה, החקיקה, בג״ץ 2006 ופסילת החוק
+FILE chapters/04-tal-committee-law.md
+FILE chapters/05-tal-2002-2007.md
+FILE chapters/06-tal-2007-2012.md
+FILE chapters/07-plesner-2012.md
+BIBLIOGRAPHY
