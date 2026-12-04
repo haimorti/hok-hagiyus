@@ -11,11 +11,13 @@
 @page {
   size: A4;
   margin: 24mm 22mm 24mm 22mm;
-  @top-center {
+  @top-right {
     content: string(runhead);
     font-family: "AssistantHe", sans-serif;
-    font-size: 8.5pt;
-    color: #444;
+    font-size: 9pt;
+    color: #333;
+    direction: rtl;
+    text-align: right;
     border-bottom: 0.4pt solid #999;
     padding-bottom: 2mm;
     width: 100%;
@@ -33,11 +35,11 @@
     max-height: 40%;
   }
 }
-@page :first { margin: 0; @top-center { content: none; border: none; } @bottom-center { content: none; } }
-@page cover { margin: 0; @top-center { content: none; border: none; } @bottom-center { content: none; } }
-@page front { @top-center { content: none; border: none; } }
-@page blank { @top-center { content: none; border: none; } @bottom-center { content: none; } }
-@page part { @top-center { content: none; border: none; } }
+@page :first { margin: 0; @top-right { content: none; border: none; } @bottom-center { content: none; } }
+@page cover { margin: 0; @top-right { content: none; border: none; } @bottom-center { content: none; } }
+@page front { @top-right { content: none; border: none; } }
+@page blank { @top-right { content: none; border: none; } @bottom-center { content: none; } }
+@page part { @top-right { content: none; border: none; } }
 @page landscape {
   size: A4 landscape;
   margin: 20mm 18mm 20mm 18mm;
