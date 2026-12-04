@@ -129,6 +129,7 @@ hr { border: none; border-top: 0.5pt solid #888; margin: 6mm 0; }
   font-weight: 400;
   font-style: normal;
   hyphens: manual;
+  footnote-policy: line;
 }
 .fn p { margin: 0; }
 ::footnote-call { content: counter(footnote); font-size: 7.5pt; vertical-align: super; font-family: "AssistantHe", sans-serif; font-weight: 700; }
