@@ -1,0 +1,10 @@
+TITLE חוק הגיוס
+SUBTITLE בין הכנסת לבג״ץ
+EDITION דצמבר 2026 · מהדורת מחקר · פרקים 8–10
+COVER
+TOC
+PART חלק ג׳: חוק הנטל והשוויון (2013–2020) | ועדת פרי, תיקון 19, תיקון 21, בג״ץ 2017 ומשברי 2018–2020
+FILE chapters/08-peri-amendment19.md
+FILE chapters/09-amendment21-hcj2017.md
+FILE chapters/10-liberman-crisis-2018-19.md
+BIBLIOGRAPHY
