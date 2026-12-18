@@ -18,7 +18,7 @@ PART חלק ג׳: חוק הנטל והשוויון (2013–2020) | ועדת פר
 FILE chapters/08-peri-amendment19.md
 FILE chapters/09-amendment21-hcj2017.md
 FILE chapters/10-liberman-crisis-2018-19.md
-FILE chapters/11-2019-2022.md
+FILE chapters/11-2020-2022.md
 PART חלק ד׳: מלחמה ובג״ץ (2022–2026) | הקואליציה ה־37, מלחמת חרבות ברזל, בג״ץ 2024 והבחירות לכנסת ה־26
 FILE chapters/12-37th-government.md
 FILE chapters/13-war-hcj2024.md
