@@ -23,7 +23,7 @@ PART חלק ד׳: מלחמה ובג״ץ (2022–2026) | הקואליציה ה־3
 FILE chapters/12-37th-government.md
 FILE chapters/13-war-hcj2024.md
 FILE chapters/14-edelstein-bismuth-2025.md
-FILE chapters/15-2026-elections.md
+FILE chapters/15-haredi-withdrawal-bismuth.md
 PART חלק ה׳: ניתוח משווה | מבט על כלל התהליך
 FILE chapters/16-comparative.md
 FILE chapters/17-appendices.md
